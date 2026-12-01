@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaal ZOO chalee?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, warm, a friend's invite
+   IDEA: a hand-painted zoo entrance sign
+   PICTURE: a giraffe peeking in beside the sign, leaves framing it
+   COLOUR and TYPE: jungle green ground, sunny yellow sign, giraffe orange; Baloo 2
+   LAYOUT: one centred object on one screen */
+:root{color-scheme:light dark;--bg:light-dark(#1f6b3a,#0e2a19);--leaf:light-dark(#2f8a4c,#174a2b);--sign:#ffd23f;--ink:#1d2a17;--gir:#f29b38;--spot:#9a4b14}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,var(--leaf),var(--bg) 70%);color:#fff;font:17px/1.5 "Baloo 2",system-ui,sans-serif;overflow:hidden;display:grid;place-items:center}
+.stage{position:relative;width:min(92vw,620px);padding:20px 0 0}
+.giraffe{position:absolute;right:-6%;bottom:62%;width:min(38vw,200px);transform-origin:bottom center;animation:peek 3.2s ease-in-out infinite}
+@keyframes peek{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) translateY(-6px)}}
+.sign{position:relative;background:var(--sign);color:var(--ink);border-radius:28px;padding:clamp(28px,6vw,52px) clamp(20px,5vw,44px) clamp(24px,5vw,40px);text-align:center;box-shadow:0 14px 0 #c99a14,0 30px 50px rgba(0,0,0,.35);z-index:1}
+.sign::before,.sign::after{content:"";position:absolute;top:100%;width:22px;height:60vh;background:#7a4a22;z-index:-1}
+.sign::before{left:18%}.sign::after{right:18%}
+h1{margin:0;font-weight:800;font-size:clamp(44px,11vw,84px);line-height:1;text-wrap:balance}
+h1 b{color:#d6452b;letter-spacing:.02em}
+p{margin:14px 0 0;font-size:clamp(17px,3.6vw,21px);font-weight:500}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:22px;position:relative;min-height:56px}
+button{font:800 20px "Baloo 2",system-ui,sans-serif;min-height:52px;padding:6px 28px;border-radius:999px;border:3px solid var(--ink);cursor:pointer;transition:transform .2s}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+#yes{background:#d6452b;color:#fff}
+#yes:hover{transform:scale(1.06)}
+#no{background:#fff;color:var(--ink)}
+#msg{margin-top:16px;font-size:22px;font-weight:800;min-height:1.5em;color:#1f6b3a}
+.leaves{position:fixed;inset:auto 0 0 0;height:22vh;pointer-events:none}
+.leaves svg{width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){.giraffe{animation:none}button{transition:none}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <svg class="giraffe" viewBox="0 0 120 200" aria-hidden="true">
+    <rect x="48" y="60" width="26" height="150" rx="12" fill="var(--gir)"/>
+    <circle cx="58" cy="100" r="6" fill="var(--spot)"/><circle cx="66" cy="130" r="7" fill="var(--spot)"/><circle cx="56" cy="160" r="6" fill="var(--spot)"/><circle cx="68" cy="185" r="5" fill="var(--spot)"/>
+    <rect x="44" y="8" width="5" height="20" rx="2" fill="var(--spot)"/><rect x="66" y="8" width="5" height="20" rx="2" fill="var(--spot)"/>
+    <circle cx="46" cy="8" r="5" fill="var(--spot)"/><circle cx="68" cy="8" r="5" fill="var(--spot)"/>
+    <ellipse cx="34" cy="34" rx="12" ry="6" fill="var(--gir)" transform="rotate(-20 34 34)"/>
+    <ellipse cx="82" cy="34" rx="12" ry="6" fill="var(--gir)" transform="rotate(20 82 34)"/>
+    <ellipse cx="58" cy="50" rx="26" ry="30" fill="var(--gir)"/>
+    <ellipse cx="58" cy="68" rx="18" ry="12" fill="#f7c27d"/>
+    <circle cx="52" cy="68" r="2.4" fill="var(--spot)"/><circle cx="64" cy="68" r="2.4" fill="var(--spot)"/>
+    <circle cx="47" cy="44" r="5" fill="#fff"/><circle cx="69" cy="44" r="5" fill="#fff"/>
+    <circle cx="48" cy="45" r="3" fill="#1d2a17"/><circle cx="70" cy="45" r="3" fill="#1d2a17"/>
+  </svg>
+  <div class="sign">
+    <h1>Kaal <b>ZOO</b> chalee?</h1>
+    <p>Giraffe, haathi, sher… sab wait kar rahe hain!</p>
+    <div class="row">
+      <button id="yes" type="button">Haan! 🙌</button>
+      <button id="no" type="button">Nahi</button>
+    </div>
+    <div id="msg" role="status" aria-live="polite"></div>
+  </div>
+</div>
+<div class="leaves" aria-hidden="true">
+  <svg viewBox="0 0 800 160" preserveAspectRatio="none">
+    <path d="M0 160V70Q60 10 120 70T240 60T360 75T480 55T600 70T720 50T800 65V160Z" fill="#163f24"/>
+    <path d="M0 160V105Q80 55 160 100T320 95T480 105T640 90T800 100V160Z" fill="#0f2d19"/>
+  </svg>
+</div>
+<script>
+{
+  const yes=document.getElementById('yes'),no=document.getElementById('no'),msg=document.getElementById('msg');
+  const lines=['Pakka? 🤔','Soch lo…','Giraffe udaas ho jayega 🦒','Nahi wala button kaam nahi karta 😄'];
+  let n=0;
+  yes.addEventListener('click',()=>{msg.textContent='Yay! Kal milte hain 🦁🐘🦒';no.style.display='none'});
+  const dodge=()=>{
+    msg.textContent=lines[n++%lines.length];
+    const dx=(Math.random()*160-80)|0, dy=(Math.random()*40-20)|0;
+    no.style.transform=`translate(${dx}px,${dy}px)`;
+    yes.style.transform=`scale(${Math.min(1+n*0.1,1.6)})`;
+  };
+  no.addEventListener('mouseenter',dodge);
+  no.addEventListener('click',dodge);
+}
+</script>
+</body>
+</html>
