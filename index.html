@@ -7,55 +7,68 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: playful, warm, a friend's invite
-   IDEA: a hand-painted zoo entrance sign
-   PICTURE: a giraffe peeking in beside the sign, leaves framing it
-   COLOUR and TYPE: jungle green ground, sunny yellow sign, giraffe orange; Baloo 2
+/* VOICE: playful, cosy, a friend's winter invite
+   IDEA: a snow-capped zoo sign on a snowy evening
+   PICTURE: a penguin in a scarf waving beside the sign, snow falling
+   COLOUR and TYPE: icy night blue, snow white, scarf red; Baloo 2
    LAYOUT: one centred object on one screen */
-:root{color-scheme:light dark;--bg:light-dark(#1f6b3a,#0e2a19);--leaf:light-dark(#2f8a4c,#174a2b);--sign:#ffd23f;--ink:#1d2a17;--gir:#f29b38;--spot:#9a4b14}
+:root{color-scheme:light dark;--top:light-dark(#3d6fa8,#0b1a33);--bot:light-dark(#9cc4e8,#1d3b66);--sign:#fff;--ink:#16304f;--red:#e03b3b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(ellipse at 50% 30%,var(--leaf),var(--bg) 70%);color:#fff;font:17px/1.5 "Baloo 2",system-ui,sans-serif;overflow:hidden;display:grid;place-items:center}
-.stage{position:relative;width:min(92vw,620px);padding:20px 0 0}
-.giraffe{position:absolute;right:-6%;bottom:62%;width:min(38vw,200px);transform-origin:bottom center;animation:peek 3.2s ease-in-out infinite}
-@keyframes peek{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) translateY(-6px)}}
-.sign{position:relative;background:var(--sign);color:var(--ink);border-radius:28px;padding:clamp(28px,6vw,52px) clamp(20px,5vw,44px) clamp(24px,5vw,40px);text-align:center;box-shadow:0 14px 0 #c99a14,0 30px 50px rgba(0,0,0,.35);z-index:1}
-.sign::before,.sign::after{content:"";position:absolute;top:100%;width:22px;height:60vh;background:#7a4a22;z-index:-1}
+body{margin:0;background:linear-gradient(var(--top),var(--bot));color:#fff;font:17px/1.5 "Baloo 2",system-ui,sans-serif;overflow:hidden;display:grid;place-items:center}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:3}
+.flake{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),105vh)}}
+.stage{position:relative;width:min(92vw,620px);padding:20px 0 0;z-index:2}
+.peng{position:absolute;right:-4%;bottom:70%;width:min(30vw,150px);transform-origin:bottom center;animation:waddle 1.6s ease-in-out infinite;z-index:2}
+.peng .wing{transform-origin:28px 70px;animation:wave .8s ease-in-out infinite alternate}
+@keyframes waddle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes wave{from{transform:rotate(10deg)}to{transform:rotate(-35deg)}}
+.sign{position:relative;background:var(--sign);color:var(--ink);border-radius:28px;padding:clamp(34px,7vw,58px) clamp(20px,5vw,44px) clamp(24px,5vw,40px);text-align:center;box-shadow:0 14px 0 #b9d4ee,0 30px 50px rgba(0,20,60,.35);z-index:1}
+.cap{position:absolute;left:-10px;right:-10px;top:-18px;height:40px}
+.cap svg{width:100%;height:100%;display:block}
+.sign::before,.sign::after{content:"";position:absolute;top:100%;width:22px;height:60vh;background:#6b4a33;z-index:-1}
 .sign::before{left:18%}.sign::after{right:18%}
 h1{margin:0;font-weight:800;font-size:clamp(44px,11vw,84px);line-height:1;text-wrap:balance}
-h1 b{color:#d6452b;letter-spacing:.02em}
+h1 b{color:#2b7bd6;letter-spacing:.02em}
 p{margin:14px 0 0;font-size:clamp(17px,3.6vw,21px);font-weight:500}
 .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:22px;position:relative;min-height:56px}
 button{font:800 20px "Baloo 2",system-ui,sans-serif;min-height:52px;padding:6px 28px;border-radius:999px;border:3px solid var(--ink);cursor:pointer;transition:transform .2s}
-button:focus-visible{outline:4px solid #fff;outline-offset:3px}
-#yes{background:#d6452b;color:#fff}
+button:focus-visible{outline:4px solid #ffd23f;outline-offset:3px}
+#yes{background:var(--red);color:#fff}
 #yes:hover{transform:scale(1.06)}
-#no{background:#fff;color:var(--ink)}
-#msg{margin-top:16px;font-size:22px;font-weight:800;min-height:1.5em;color:#1f6b3a}
-.leaves{position:fixed;inset:auto 0 0 0;height:22vh;pointer-events:none}
-.leaves svg{width:100%;height:100%}
-@media(prefers-reduced-motion:reduce){.giraffe{animation:none}button{transition:none}}
+#no{background:#e9f3fc;color:var(--ink)}
+#msg{margin-top:16px;font-size:22px;font-weight:800;min-height:1.5em;color:#2b7bd6}
+.hills{position:fixed;inset:auto 0 0 0;height:24vh;pointer-events:none;z-index:1}
+.hills svg{width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){.peng,.peng .wing,.flake{animation:none}.flake{display:none}button{transition:none}}
 </style>
 </head>
 <body>
+<div class="snow" id="snow" aria-hidden="true"></div>
 <div class="stage">
-  <svg class="giraffe" viewBox="0 0 120 200" aria-hidden="true">
-    <rect x="48" y="60" width="26" height="150" rx="12" fill="var(--gir)"/>
-    <circle cx="58" cy="100" r="6" fill="var(--spot)"/><circle cx="66" cy="130" r="7" fill="var(--spot)"/><circle cx="56" cy="160" r="6" fill="var(--spot)"/><circle cx="68" cy="185" r="5" fill="var(--spot)"/>
-    <rect x="44" y="8" width="5" height="20" rx="2" fill="var(--spot)"/><rect x="66" y="8" width="5" height="20" rx="2" fill="var(--spot)"/>
-    <circle cx="46" cy="8" r="5" fill="var(--spot)"/><circle cx="68" cy="8" r="5" fill="var(--spot)"/>
-    <ellipse cx="34" cy="34" rx="12" ry="6" fill="var(--gir)" transform="rotate(-20 34 34)"/>
-    <ellipse cx="82" cy="34" rx="12" ry="6" fill="var(--gir)" transform="rotate(20 82 34)"/>
-    <ellipse cx="58" cy="50" rx="26" ry="30" fill="var(--gir)"/>
-    <ellipse cx="58" cy="68" rx="18" ry="12" fill="#f7c27d"/>
-    <circle cx="52" cy="68" r="2.4" fill="var(--spot)"/><circle cx="64" cy="68" r="2.4" fill="var(--spot)"/>
-    <circle cx="47" cy="44" r="5" fill="#fff"/><circle cx="69" cy="44" r="5" fill="#fff"/>
-    <circle cx="48" cy="45" r="3" fill="#1d2a17"/><circle cx="70" cy="45" r="3" fill="#1d2a17"/>
+  <svg class="peng" viewBox="0 0 110 150" aria-hidden="true">
+    <ellipse cx="55" cy="146" rx="34" ry="5" fill="rgba(0,30,70,.25)"/>
+    <ellipse cx="40" cy="140" rx="12" ry="6" fill="#f59a23"/><ellipse cx="70" cy="140" rx="12" ry="6" fill="#f59a23"/>
+    <ellipse cx="55" cy="88" rx="36" ry="52" fill="#1b2433"/>
+    <ellipse cx="55" cy="96" rx="25" ry="40" fill="#fff"/>
+    <g class="wing"><ellipse cx="22" cy="88" rx="9" ry="26" fill="#1b2433" transform="rotate(20 22 88)"/></g>
+    <ellipse cx="88" cy="92" rx="9" ry="26" fill="#1b2433" transform="rotate(-15 88 92)"/>
+    <circle cx="44" cy="54" r="5.5" fill="#fff"/><circle cx="66" cy="54" r="5.5" fill="#fff"/>
+    <circle cx="45" cy="55" r="3" fill="#1b2433"/><circle cx="65" cy="55" r="3" fill="#1b2433"/>
+    <path d="M47 64 L63 64 L55 74 Z" fill="#f59a23"/>
+    <circle cx="38" cy="66" r="4" fill="#ff9fb0" opacity=".7"/><circle cx="72" cy="66" r="4" fill="#ff9fb0" opacity=".7"/>
+    <path d="M24 78 Q55 92 86 78 L86 88 Q55 102 24 88 Z" fill="var(--red)"/>
+    <rect x="66" y="86" width="11" height="26" rx="3" fill="var(--red)"/>
+    <path d="M22 40 Q55 2 88 40 Z" fill="var(--red)"/>
+    <rect x="20" y="36" width="70" height="10" rx="5" fill="#fff"/>
+    <circle cx="55" cy="14" r="8" fill="#fff"/>
   </svg>
   <div class="sign">
+    <div class="cap" aria-hidden="true"><svg viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M10 40Q0 20 20 14Q60 0 120 8Q180 -2 240 8Q300 0 360 10Q400 14 390 40Q380 30 360 34Q340 26 320 34Q290 24 260 32Q230 26 200 34Q170 24 140 32Q110 26 80 34Q50 26 30 34Z" fill="#fff"/><path d="M10 40Q0 20 20 14Q60 0 120 8Q180 -2 240 8Q300 0 360 10Q400 14 390 40" fill="none" stroke="#cfe2f5" stroke-width="2"/></svg></div>
     <h1>Kaal <b>ZOO</b> chalee?</h1>
-    <p>Giraffe, haathi, sher… sab wait kar rahe hain!</p>
+    <p>Thand hai, par penguin bula raha hai! ❄️</p>
     <div class="row">
       <button id="yes" type="button">Haan! 🙌</button>
       <button id="no" type="button">Nahi</button>
@@ -63,18 +76,25 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
     <div id="msg" role="status" aria-live="polite"></div>
   </div>
 </div>
-<div class="leaves" aria-hidden="true">
+<div class="hills" aria-hidden="true">
   <svg viewBox="0 0 800 160" preserveAspectRatio="none">
-    <path d="M0 160V70Q60 10 120 70T240 60T360 75T480 55T600 70T720 50T800 65V160Z" fill="#163f24"/>
-    <path d="M0 160V105Q80 55 160 100T320 95T480 105T640 90T800 100V160Z" fill="#0f2d19"/>
+    <path d="M0 160V70Q100 20 200 65T400 55T600 70T800 50V160Z" fill="#dcebf8"/>
+    <path d="M0 160V105Q120 60 260 100T520 95T800 100V160Z" fill="#fff"/>
   </svg>
 </div>
 <script>
 {
+  const snow=document.getElementById('snow');
+  let h='';
+  for(let i=0;i<70;i++){
+    const s=(2+Math.random()*5).toFixed(1),l=(Math.random()*100).toFixed(1),d=(6+Math.random()*8).toFixed(1),dl=(-Math.random()*14).toFixed(1),dx=((Math.random()*80)-40)|0,o=(.5+Math.random()*.5).toFixed(2);
+    h+=`<span class="flake" style="width:${s}px;height:${s}px;left:${l}%;opacity:${o};--dx:${dx}px;animation-duration:${d}s;animation-delay:${dl}s"></span>`;
+  }
+  snow.innerHTML=h;
   const yes=document.getElementById('yes'),no=document.getElementById('no'),msg=document.getElementById('msg');
-  const lines=['Pakka? 🤔','Soch lo…','Giraffe udaas ho jayega 🦒','Nahi wala button kaam nahi karta 😄'];
+  const lines=['Pakka? 🤔','Jacket hai na? 🧥','Penguin udaas ho jayega 🐧','Nahi wala button kaam nahi karta 😄'];
   let n=0;
-  yes.addEventListener('click',()=>{msg.textContent='Yay! Kal milte hain 🦁🐘🦒';no.style.display='none'});
+  yes.addEventListener('click',()=>{msg.textContent='Yay! Kal milte hain, garam kapde pehen ke 🐧❄️';no.style.display='none'});
   const dodge=()=>{
     msg.textContent=lines[n++%lines.length];
     const dx=(Math.random()*160-80)|0, dy=(Math.random()*40-20)|0;
