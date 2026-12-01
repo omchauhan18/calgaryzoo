@@ -91,18 +91,38 @@ button:focus-visible{outline:4px solid #ffd23f;outline-offset:3px}
     h+=`<span class="flake" style="width:${s}px;height:${s}px;left:${l}%;opacity:${o};--dx:${dx}px;animation-duration:${d}s;animation-delay:${dl}s"></span>`;
   }
   snow.innerHTML=h;
+  // ===== PUT YOUR WHATSAPP NUMBER HERE =====
+  // Country code + number, digits only. No +, spaces or dashes.
+  // Example (Canada): '14035551234'   Example (India): '919876543210'
+  const PHONE = 'YOUR_NUMBER_HERE';
+  // ==========================================
+
+  const wa = text => 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text);
   const yes=document.getElementById('yes'),no=document.getElementById('no'),msg=document.getElementById('msg');
   const lines=['Aree naa nahi karna 🤔','Firsee','kitne ziddi hoo 😒','thikh hein fir apki marzi 😔'];
-  let n=0;
-  yes.addEventListener('click',()=>{msg.textContent='Yay! Kal milte hain, garam kapde pehen ke 🐧❄️';no.style.display='none'});
-  const dodge=()=>{
-    msg.textContent=lines[n++%lines.length];
-    const dx=(Math.random()*160-80)|0, dy=(Math.random()*40-20)|0;
+  let n=0, done=false;
+
+  yes.addEventListener('click',()=>{
+    if(done) return;
+    done=true;
+    msg.textContent='Yay! Kal milte hain, garam kapde pehen ke 🐧❄️';
+    no.style.display='none';
+    setTimeout(()=>{ location.href = wa('Chaloo'); }, 1200);
+  });
+
+  no.addEventListener('click',()=>{
+    if(done) return;
+    msg.textContent = lines[n];
+    n++;
+    const dx=(Math.random()*120-60)|0, dy=(Math.random()*30-15)|0;
     no.style.transform=`translate(${dx}px,${dy}px)`;
-    yes.style.transform=`scale(${Math.min(1+n*0.1,1.6)})`;
-  };
-  no.addEventListener('mouseenter',dodge);
-  no.addEventListener('click',dodge);
+    yes.style.transform=`scale(${Math.min(1+n*0.12,1.5)})`;
+    if(n >= lines.length){
+      done=true;
+      no.disabled=true; yes.disabled=true;
+      setTimeout(()=>{ location.href = wa('Haan chalte hein'); }, 2000);
+    }
+  });
 }
 </script>
 </body>
